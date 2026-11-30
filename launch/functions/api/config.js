@@ -1,0 +1,2 @@
+export function ready(env){return env.ENABLE_SIGNUPS==='true'&&!!env.RIPETI_DB&&!!env.TURNSTILE_SECRET&&!!env.TURNSTILE_SITE_KEY&&!!env.PRIVACY_VERSION&&typeof env.PRIVACY_PATH==='string'&&/^\/[a-zA-Z0-9/_-]+\.html$/.test(env.PRIVACY_PATH)&&!!env.PUBLIC_ORIGIN}
+export async function onRequestGet({env,request}){const active=ready(env)&&new URL(request.url).origin===env.PUBLIC_ORIGIN;return Response.json(active?{active:true,siteKey:env.TURNSTILE_SITE_KEY,privacyUrl:env.PRIVACY_PATH}:{active:false},{headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
